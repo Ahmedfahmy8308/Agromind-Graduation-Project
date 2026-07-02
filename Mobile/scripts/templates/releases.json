@@ -1,0 +1,27 @@
+﻿[{
+    "name":  "v1.0.0-b1",
+    "displayName":  "Production v1.0.0",
+    "version":  "1.0.0",
+    "buildNumber":  "1",
+    "generated":  "20260615-173538",
+    "generatedLocalCairo":  "2026-06-15 17:37:35",
+    "description":  "Official release v1.0.0 build 1 security fixes and performance improvements.",
+    "security":  "secure",
+    "apiBaseUrl":  "https://agromind.ufuq-tech.com/backend/core",
+    "artifacts":  [
+                      {
+                          "Label":  "Android APK",
+                          "FileName":  "agromind-v1.0.0-b1.apk",
+                          "Href":  "./android/agromind-v1.0.0-b1.apk",
+                          "SizeLabel":  "58.83 MB",
+                          "Tone":  "android"
+                      },
+                      {
+                          "Label":  "Android AAB",
+                          "FileName":  "agromind-v1.0.0-b1.aab",
+                          "Href":  "./android/agromind-v1.0.0-b1.aab",
+                          "SizeLabel":  "47.18 MB",
+                          "Tone":  "bundle"
+                      }
+                  ]
+}]

@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  agromind-core:
+    build:
+      context: ./Backend/Core API
+      dockerfile: Dockerfile
+    container_name: agromind-core
+    restart: always
+    ports:
+      - "5020:5000"
+    volumes:
+      - ./Backend/Core API/wwwroot/uploads:/app/wwwroot/uploads
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  agromind-ai:
+    build:
+      context: ./Backend/AI API
+      dockerfile: Dockerfile
+    container_name: agromind-ai
+    restart: always
+    ports:
+      - "5025:5005"
+    env_file:
+      - ./Backend/AI API/.env
+    environment:
+      - ROOT_PATH=/backend/ai
+      - PYTHONUNBUFFERED=1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  agromind-llm:
+    build:
+      context: ./Backend/LLM API
+      dockerfile: Dockerfile
+    container_name: agromind-llm
+    restart: always
+    ports:
+      - "5030:5010"
+    env_file:
+      - ./Backend/LLM API/.env
+    environment:
+      - ROOT_PATH=/backend/llm
+      - PYTHONUNBUFFERED=1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  agromind-frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_API_URL=https://agromind.ufuq-tech.com/backend/core
+    container_name: agromind-frontend
+    restart: always
+    ports:
+      - "3003:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - agromind-core
+

@@ -1,0 +1,56 @@
+# ── Virtual Environment ───────────────────────
+.venv/
+venv/
+env/
+
+# ── Python ────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── ML / DL Models ───────────────────────────
+src/modules/agriculture/crop_recommendation/weights/crop_recommendation_rf_model.joblib
+
+src/modules/agriculture/crop_recommendation/weights/crop_recommendation_rf_model.zip
+
+src/modules/aquaculture/shrimp_stock_elimination/weights/sh_best_yolov8m.pt
+
+# *.h5
+# *.hdf5
+# *.pkl
+# *.joblib
+# *.pt
+# *.pth
+# *.onnx
+# *.tflite
+# *.pb
+# saved_models/
+
+# ── Environment ──────────────────────────────
+.env
+.lh/
+
+# ── IDE ──────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ───────────────────────────────────────
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# ── Logs ─────────────────────────────────────
+*.log
+logs/
+
+# ── Data ─────────────────────────────────────
+*.csv
+*.parquet
+datasets/

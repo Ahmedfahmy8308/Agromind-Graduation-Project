@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agromind Mobile Release</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #030805;
+      --panel: rgba(9, 21, 14, 0.7);
+      --panel-hover: rgba(14, 33, 22, 0.85);
+      --border: rgba(16, 185, 129, 0.15);
+      --border-hover: rgba(16, 185, 129, 0.35);
+      --text: #f0fbf5;
+      --text-muted: #8ca697;
+      --accent: #10b981;
+      --accent-gradient: linear-gradient(135deg, #34d399 0%, #059669 100%);
+      --text-gradient: linear-gradient(135deg, #a7f3d0 0%, #10b981 100%);
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      --glow: 0 0 30px rgba(16, 185, 129, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.12), transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.08), transparent 45%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 40px 0 60px;
+    }
+
+    /* ── Back Bar ─────────────────────────────────────────────────────────── */
+    .back-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(5, 10, 8, 0.5);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 200ms ease;
+    }
+
+    .back-btn:hover {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--accent);
+      transform: translateX(-3px);
+    }
+
+    .back-btn svg {
+      width: 16px; height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      transition: transform 200ms ease;
+    }
+
+    .back-btn:hover svg { transform: translateX(-2px); }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 150ms ease;
+    }
+
+    .breadcrumb a:hover { opacity: 0.75; }
+
+    .breadcrumb svg {
+      width: 14px; height: 14px;
+      fill: none;
+      stroke: var(--text-muted);
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    /* ── Hero Section ─────────────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(180deg, rgba(12, 35, 23, 0.8) 0%, rgba(6, 17, 11, 0.8) 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow), var(--glow);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: var(--accent-gradient);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      background: var(--text-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      max-width: 800px;
+      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    /* ── Meta Info Grid ───────────────────────────────────────────────────── */
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .meta-card {
+      background: rgba(5, 10, 8, 0.4);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      position: relative;
+    }
+
+    .meta-card span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .meta-card strong {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    /* Date display inside meta-card */
+    .date-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .date-block .date-main {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .date-block .date-time {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Copy Button inside Meta Card */
+    .copy-btn {
+      position: absolute;
+      right: 12px; top: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 150ms ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .copy-btn svg {
+      width: 14px; height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+    }
+
+    /* ── Content Layout ───────────────────────────────────────────────────── */
+    .content-grid {
+      display: grid;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .panel h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel h2 svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent);
+      stroke-width: 2;
+      fill: none;
+    }
+
+    /* ── Downloads Grid ───────────────────────────────────────────────────── */
+    .artifacts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .artifact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px;
+      background: rgba(5, 10, 8, 0.4);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 250ms ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .artifact-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: transparent;
+      transition: background 250ms ease;
+    }
+
+    .artifact-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .artifact-card:hover::after { background: var(--accent-gradient); }
+
+    .artifact-pill {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .artifact-pill.android { background: rgba(16,185,129,0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.2); }
+    .artifact-pill.ios     { background: rgba(59,130,246,0.12);  color: #3b82f6; border: 1px solid rgba(59,130,246,0.2); }
+    .artifact-pill.bundle  { background: rgba(245,158,11,0.12);  color: #f59e0b; border: 1px solid rgba(245,158,11,0.2); }
+
+    .artifact-card strong {
+      font-size: 15px;
+      font-weight: 700;
+      word-break: break-all;
+      line-height: 1.4;
+    }
+
+    .artifact-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .artifact-meta-row svg {
+      width: 14px; height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    /* ── Release Notes ────────────────────────────────────────────────────── */
+    .release-notes { border-left: 4px solid var(--accent); }
+
+    .release-notes p {
+      color: rgba(240,251,245,0.85);
+      font-size: 15px;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    /* ── Helpers ──────────────────────────────────────────────────────────── */
+    .empty {
+      padding: 24px;
+      text-align: center;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      background: #10b981;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(16,185,129,0.3);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+
+    <!-- ── Back Navigation ─────────────────────────────────────────── -->
+    <div class="back-bar">
+      <button class="back-btn" onclick="goBack()">
+        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        Back
+      </button>
+      <nav class="breadcrumb">
+        <a href="../index.html">All Releases</a>
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        <span id="breadcrumb-name">Release</span>
+      </nav>
+    </div>
+
+    <!-- ── Hero ────────────────────────────────────────────────────── -->
+    <section class="hero">
+      <div class="eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        Package Distribution
+      </div>
+      <h1 id="page-title">Agromind Mobile Release</h1>
+      <p class="subtitle">Download this specific deployment build. The download links below host native APK packages and app bundles securely generated from the Agromind codebase.</p>
+
+      <div class="meta">
+        <div class="meta-card">
+          <span>Version</span>
+          <strong id="meta-version">-</strong>
+        </div>
+        <div class="meta-card">
+          <span>Build Number</span>
+          <strong id="meta-build">-</strong>
+        </div>
+        <div class="meta-card">
+          <span>Generated At</span>
+          <div class="date-block">
+            <span class="date-main" id="meta-generated-date">-</span>
+            <span class="date-time" id="meta-generated-time"></span>
+          </div>
+        </div>
+        <div class="meta-card">
+          <span>API Base URL</span>
+          <strong id="api-url">-</strong>
+          <button class="copy-btn" onclick="copyApiUrl()" title="Copy API URL">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel">
+        <h2>
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Downloads
+        </h2>
+        <div class="artifacts" id="artifacts-list">
+          <div class="empty">Loading download links...</div>
+        </div>
+      </section>
+
+      <div id="notes-container"></div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast">API URL copied to clipboard!</div>
+
+  <script>
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>'"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+    }
+
+    // ─── Date Formatting ──────────────────────────────────────────────────────
+    function formatDate(raw) {
+      if (!raw || raw === 'Unknown' || raw === '-') return { date: raw || '-', time: '' };
+      try {
+        const normalized = raw.replace(' ', 'T');
+        const d = new Date(normalized);
+        if (isNaN(d.getTime())) return { date: raw, time: '' };
+        const date = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        return { date, time };
+      } catch {
+        return { date: raw, time: '' };
+      }
+    }
+
+    // ─── Back Navigation ──────────────────────────────────────────────────────
+    function goBack() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = '../index.html';
+      }
+    }
+
+    // ─── Load Release ─────────────────────────────────────────────────────────
+    async function loadRelease() {
+      try {
+        const response = await fetch('./release.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Failed to load release metadata (${response.status})`);
+
+        const data = await response.json();
+
+        // Title & breadcrumb
+        const titleText = data.displayName || `Agromind Mobile v${data.version || ''}`;
+        document.title = titleText;
+        document.getElementById('page-title').textContent = titleText;
+        document.getElementById('breadcrumb-name').textContent = data.name || titleText;
+
+        // Metadata
+        document.getElementById('meta-version').textContent  = data.version     || 'Unknown';
+        document.getElementById('meta-build').textContent    = data.buildNumber  || 'Unknown';
+        document.getElementById('api-url').textContent       = data.apiBaseUrl   || 'Unknown';
+
+        // Formatted date
+        const { date, time } = formatDate(data.generatedLocalCairo || data.generated || 'Unknown');
+        document.getElementById('meta-generated-date').textContent = date;
+        document.getElementById('meta-generated-time').textContent = time;
+
+        // Artifacts
+        const artifactsContainer = document.getElementById('artifacts-list');
+        if (Array.isArray(data.artifacts) && data.artifacts.length > 0) {
+          artifactsContainer.innerHTML = data.artifacts.map(art => {
+            const tone  = art.Tone      || art.tone      || 'bundle';
+            const label = art.Label     || art.label     || art.FileName;
+            const size  = art.SizeLabel || art.sizeLabel || 'Size unknown';
+            return `
+              <a class="artifact-card" href="${escapeHtml(art.Href)}">
+                <span class="artifact-pill ${escapeHtml(tone)}">${escapeHtml(label)}</span>
+                <strong>${escapeHtml(art.FileName)}</strong>
+                <div class="artifact-meta-row">
+                  <span>${escapeHtml(size)}</span>
+                  <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </div>
+              </a>
+            `;
+          }).join('');
+        } else {
+          artifactsContainer.innerHTML = '<div class="empty">No artifacts listed for this release.</div>';
+        }
+
+        // Release notes
+        const notesContainer = document.getElementById('notes-container');
+        if (data.description && data.description.trim() !== '') {
+          notesContainer.innerHTML = `
+            <section class="panel release-notes">
+              <h2>Release Notes</h2>
+              <p>${escapeHtml(data.description)}</p>
+            </section>
+          `;
+        } else {
+          notesContainer.innerHTML = '';
+        }
+      } catch (error) {
+        document.getElementById('artifacts-list').innerHTML = `
+          <div class="empty" style="border-color: rgba(239,68,68,0.2); color: #fca5a5;">
+            Failed to load release metadata: ${escapeHtml(error.message)}
+          </div>
+        `;
+      }
+    }
+
+    function copyApiUrl() {
+      const urlText = document.getElementById('api-url').textContent;
+      navigator.clipboard.writeText(urlText).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+      });
+    }
+
+    loadRelease();
+  </script>
+</body>
+</html>

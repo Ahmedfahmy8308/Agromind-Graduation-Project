@@ -1,0 +1,14 @@
+@import '../styles/vendor.css';
+@import '../styles/accessibility.css';
+@import '../styles/base.css';
+@import '../styles/responsive.css';
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+logs/
+qwen-model/
+*.safetensors
+*.bin
+chroma_db/

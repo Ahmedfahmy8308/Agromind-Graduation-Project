@@ -1,0 +1,274 @@
+/* ── Weather tools mobile fix ─────────────────────────── */
+@media (max-width: 720px) {
+  .wthr-rain-grid-3 {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .wthr-flood-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .wthr-rain-grid-3 {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .wthr-flood-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Make buttons larger on mobile */
+  .wthr-submit-btn {
+    height: 52px !important;
+    min-height: 52px !important;
+    font-size: 16px !important;
+    padding: 12px 20px !important;
+  }
+
+  .wthr-select {
+    height: 48px !important;
+    min-height: 48px !important;
+    font-size: 15px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .wthr-rain-grid-3 {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .wthr-flood-grid {
+    gap: 14px !important;
+  }
+
+  /* Make buttons even larger for very small screens */
+  .wthr-submit-btn {
+    height: 56px !important;
+    min-height: 56px !important;
+    font-size: 17px !important;
+    padding: 14px 24px !important;
+  }
+
+  .wthr-select {
+    height: 52px !important;
+    min-height: 52px !important;
+    font-size: 16px !important;
+    padding: 0 16px 0 48px !important;
+  }
+
+  /* Increase spacing for better touch targets */
+  .wthr-rain-grid-3 {
+    gap: 14px !important;
+  }
+
+  .wthr-flood-grid {
+    gap: 14px !important;
+  }
+
+  /* Make inputs larger on mobile */
+  .wthr-input {
+    height: 52px !important;
+    min-height: 52px !important;
+    font-size: 16px !important;
+    padding: 0 16px 0 48px !important;
+  }
+}
+
+/* ── Onboarding responsive ─────────────────────────────── */
+.ob-main-content {
+  padding: 64px 24px 136px;
+}
+
+/* Button — base (desktop) */
+.ob-btn-outer {
+  width: 340px;
+}
+
+.ob-btn {
+  width: 100%;
+  min-width: unset;
+  padding: 0 48px;
+}
+
+.ob-btn-text {
+  white-space: nowrap;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .ob-btn-outer {
+    width: 300px;
+  }
+
+  .ob-btn {
+    padding: 0 32px !important;
+    height: 44px !important;
+  }
+
+  .ob-btn-text {
+    font-size: 15px !important;
+  }
+}
+
+/* Tablet-small */
+@media (max-width: 480px) {
+  .ob-btn-wrap {
+    width: 100% !important;
+  }
+
+  .ob-btn-outer {
+    width: 100% !important;
+    max-width: 280px !important;
+  }
+
+  .ob-btn {
+    padding: 0 24px !important;
+    height: 42px !important;
+    gap: 10px !important;
+  }
+
+  .ob-btn-text {
+    font-size: 13px !important;
+    white-space: normal !important;
+    text-align: center !important;
+    line-height: 1.3 !important;
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .ob-main-content {
+    padding: 48px 20px 80px !important;
+  }
+
+  .onboarding-grid {
+    gap: 20px !important;
+    max-width: 700px !important;
+  }
+
+  .ob-card-content {
+    padding: 20px !important;
+  }
+
+  .ob-card-img {
+    padding-bottom: 20px !important;
+  }
+
+  .ob-card-title {
+    font-size: 20px !important;
+    line-height: 28px !important;
+  }
+
+  .ob-card-tags {
+    padding-bottom: 48px !important;
+  }
+
+  .ob-card-engine {
+    left: 20px !important;
+    bottom: 18px !important;
+  }
+
+  .ob-card-arrow {
+    right: 20px !important;
+    bottom: 20px !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .ob-main-content {
+    padding: 36px 14px 52px !important;
+  }
+
+  .onboarding-grid {
+    gap: 10px !important;
+    max-width: 100% !important;
+  }
+
+  .ob-card-content {
+    padding: 12px !important;
+  }
+
+  .ob-card-img {
+    padding-bottom: 12px !important;
+  }
+
+  .ob-card-title-wrap {
+    padding-bottom: 6px !important;
+  }
+
+  .ob-card-title {
+    font-size: 15px !important;
+    line-height: 20px !important;
+  }
+
+  .ob-card-desc {
+    display: none !important;
+  }
+
+  .ob-card-tags {
+    padding-bottom: 40px !important;
+  }
+
+  .ob-tag:nth-child(n + 2) {
+    display: none !important;
+  }
+
+  .ob-tag {
+    padding: 3px 8px !important;
+  }
+
+  .ob-tag span {
+    font-size: 8px !important;
+    letter-spacing: 0.5px !important;
+  }
+
+  .ob-card-engine {
+    font-size: 8px !important;
+    left: 12px !important;
+    bottom: 10px !important;
+    letter-spacing: 1px !important;
+  }
+
+  .ob-card-arrow {
+    right: 12px !important;
+    bottom: 14px !important;
+  }
+
+  .ob-arrow-svg {
+    width: 28px !important;
+    height: 16px !important;
+  }
+
+  .ob-btn-wrap {
+    padding-top: 28px !important;
+    padding-bottom: 20px !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .ob-btn-outer {
+    width: 100% !important;
+    max-width: 260px !important;
+  }
+
+  .ob-btn {
+    padding: 0 16px !important;
+    height: 40px !important;
+    gap: 8px !important;
+  }
+
+  .ob-btn-text {
+    font-size: 12px !important;
+    white-space: normal !important;
+    text-align: center !important;
+    line-height: 1.3 !important;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "buildNumber": "1",
+  "name": "Production v1.0.0",
+  "description": "Official release v1.0.0 build 1 security fixes and performance improvements.",
+  "security": "secure",
+  "overrideExisting": false,
+  "publishToServer": true,
+  "build": {
+    "androidApk": true,
+    "androidAab": true,
+    "ios": false
+  }
+}

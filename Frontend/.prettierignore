@@ -1,0 +1,11 @@
+node_modules
+.next
+dist
+build
+coverage
+.eslintrc.js
+.vscode
+public/**/*.svg
+public/**/*.png
+public/**/*.jpg
+public/**/*.jpeg

@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agromind Mobile Releases</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #030805;
+      --panel: rgba(9, 21, 14, 0.7);
+      --panel-hover: rgba(14, 33, 22, 0.85);
+      --border: rgba(16, 185, 129, 0.15);
+      --border-hover: rgba(16, 185, 129, 0.35);
+      --text: #f0fbf5;
+      --text-muted: #8ca697;
+      --accent: #10b981;
+      --accent-gradient: linear-gradient(135deg, #34d399 0%, #059669 100%);
+      --text-gradient: linear-gradient(135deg, #a7f3d0 0%, #10b981 100%);
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      --glow: 0 0 30px rgba(16, 185, 129, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.12), transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.08), transparent 45%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: min(1200px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 40px 0 60px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(180deg, rgba(12, 35, 23, 0.8) 0%, rgba(6, 17, 11, 0.8) 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow), var(--glow);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: var(--accent-gradient);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .title-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .title-logo svg {
+      width: 42px; height: 42px;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      background: var(--text-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      max-width: 800px;
+      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    /* Metrics */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .metric-card {
+      background: rgba(5, 10, 8, 0.4);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      transition: border-color 200ms ease, transform 200ms ease;
+    }
+
+    .metric-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .metric-card span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .metric-card strong {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Toolbar / Search */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      max-width: 450px;
+      min-width: 280px;
+    }
+
+    .search-wrapper svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px; height: 18px;
+      stroke: var(--text-muted);
+      stroke-width: 2;
+      fill: none;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(5, 10, 8, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px 12px 46px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 200ms ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+      background: rgba(5, 10, 8, 0.8);
+    }
+
+    .meta-info {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .meta-info code {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 12px;
+      margin-left: 4px;
+    }
+
+    /* Main Grid */
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 32px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .releases-grid { display: grid; gap: 20px; }
+
+    /* Release Card */
+    .release-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .release-card:hover {
+      transform: translateY(-4px) scale(1.005);
+      border-color: var(--border-hover);
+      background: var(--panel-hover);
+      box-shadow: var(--shadow), 0 10px 20px rgba(16, 185, 129, 0.05);
+    }
+
+    .release-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .release-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .release-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      transition: color 200ms ease;
+      text-decoration: none;
+    }
+
+    .release-card:hover .release-name { color: var(--accent); }
+
+    .release-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-version {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .badge-security {
+      background: rgba(6, 182, 212, 0.1);
+      color: #06b6d4;
+      border: 1px solid rgba(6, 182, 212, 0.2);
+    }
+
+    .badge-security.secure {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .badge-security.critical {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    /* Date display */
+    .release-date {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .release-date .date-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .release-date .date-main {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .release-date .date-time {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .release-desc {
+      color: rgba(240, 251, 245, 0.8);
+      font-size: 14px;
+      line-height: 1.6;
+      border-left: 2px solid var(--accent);
+      padding-left: 12px;
+      margin: 4px 0;
+    }
+
+    /* View Release Button */
+    .view-release-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(5, 10, 8, 0.4);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 200ms ease;
+      align-self: flex-start;
+    }
+
+    .view-release-btn:hover {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--accent);
+    }
+
+    .view-release-btn svg {
+      width: 14px; height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      transition: transform 200ms ease;
+    }
+
+    .view-release-btn:hover svg { transform: translateX(3px); }
+
+    /* Artifacts */
+    .artifact-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .artifact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(5, 10, 8, 0.4);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 200ms ease;
+    }
+
+    .artifact-link:hover {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .artifact-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .artifact-info svg {
+      width: 18px; height: 18px;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .artifact-info.android svg { stroke: var(--accent); }
+    .artifact-info.ios svg { stroke: #60a5fa; }
+    .artifact-info.bundle svg { stroke: #fbbf24; }
+
+    .artifact-label { font-size: 13px; font-weight: 600; }
+    .artifact-size { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+    /* Helpers */
+    .empty, .error {
+      padding: 40px;
+      text-align: center;
+      border-radius: 20px;
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty svg, .error svg {
+      width: 36px; height: 36px;
+      stroke: var(--text-muted);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .error {
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      background: rgba(30, 10, 10, 0.5);
+      color: #fca5a5;
+    }
+
+    .error svg { stroke: #fca5a5; }
+
+    .footer {
+      margin-top: 40px;
+      color: var(--text-muted);
+      font-size: 12px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    noscript .error { margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        Agromind Portal
+      </div>
+      <div class="title-wrapper">
+        <div class="title-logo">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h1>Mobile Releases</h1>
+      </div>
+      <p class="subtitle">Access official Android packages (APK), App Bundles (AAB), and iOS builds. The catalog is dynamically updated instantly for each deployment.</p>
+      
+      <div class="metrics" id="summary-metrics">
+        <div class="metric-card">
+          <span>Total Releases</span>
+          <strong id="total-releases">0</strong>
+        </div>
+        <div class="metric-card">
+          <span>Latest Version</span>
+          <strong id="latest-version">Unknown</strong>
+        </div>
+        <div class="metric-card">
+          <span>Latest Build</span>
+          <strong id="latest-build">Unknown</strong>
+        </div>
+        <div class="metric-card">
+          <span>Latest Generated</span>
+          <strong id="latest-generated">Unknown</strong>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrapper">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="search-input" class="search-input" placeholder="Search releases by version, build, or notes...">
+        </div>
+        <div class="meta-info">
+          Source: <code id="source-file">{{RELEASES_JSON}}</code>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-title">Available Packages</div>
+
+    <div id="releases" class="releases-grid">
+      <div class="empty">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg>
+        Loading release catalog...
+      </div>
+    </div>
+
+    <div class="footer">Generated automatically by Agromind Mobile Delivery System.</div>
+    <noscript>
+      <div class="error">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        JavaScript is required to load the release catalog from {{RELEASES_JSON}}.
+      </div>
+    </noscript>
+  </main>
+
+  <script>
+    const releasesUrl = '{{RELEASES_JSON}}';
+    const releasesContainer = document.getElementById('releases');
+    let allReleases = [];
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>'"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+    }
+
+    // ─── Date Formatting ───────────────────────────────────────────────────────
+    function formatDate(raw) {
+      if (!raw || raw === 'Unknown') return { date: 'Unknown', time: '' };
+      try {
+        // Handles: "2026-06-13 22:05:10" or ISO strings
+        const normalized = raw.replace(' ', 'T');
+        const d = new Date(normalized);
+        if (isNaN(d.getTime())) return { date: raw, time: '' };
+        const date = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        return { date, time };
+      } catch {
+        return { date: raw, time: '' };
+      }
+    }
+
+    function getDeviceIcon(tone) {
+      if (tone === 'android') return `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16M10 5v5M14 5v5M9 18v3M15 18v3M5 11a7 7 0 0 1 14 0v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7z"></path></svg>`;
+      if (tone === 'ios') return `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.94c1.88-1 2.25-3.45 2.25-5.14 0-2.3-1.63-3.8-3.75-3.8-2.12 0-3.75 1.5-3.75 3.8 0 1.69.37 4.14 2.25 5.14.3.16.63.25.96.25s.66-.09.96-.25zM12 12V2M12 6h4M12 6H8"></path></svg>`;
+      return `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>`;
+    }
+
+    function artifactMarkup(release) {
+      if (!Array.isArray(release.artifacts) || release.artifacts.length === 0) {
+        return '<div class="empty">No artifacts listed for this release.</div>';
+      }
+      const releaseBase = `./${encodeURIComponent(release.name)}/`;
+      return `
+        <div class="artifact-list">
+          ${release.artifacts.map((artifact) => {
+            const href = `${releaseBase}${String(artifact.href ?? '').replace(/^\.?\//, '')}`;
+            const tone = artifact.Tone || artifact.tone || 'bundle';
+            const size = artifact.SizeLabel || artifact.sizeLabel || 'Size unknown';
+            const label = artifact.Label || artifact.label || artifact.fileName || 'Download';
+            return `
+              <a class="artifact-link" href="${escapeHtml(href)}">
+                <div class="artifact-info ${escapeHtml(tone)}">
+                  ${getDeviceIcon(tone)}
+                  <span class="artifact-label">${escapeHtml(label)}</span>
+                </div>
+                <span class="artifact-size">${escapeHtml(size)}</span>
+              </a>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function releaseCard(release) {
+      const releaseHref = `./${encodeURIComponent(release.name)}/`;
+      const label = release.version ? `v${release.version} (Build ${release.buildNumber ?? ''})`.trim() : release.name;
+      const rawDate = release.generatedLocalCairo || release.generated || 'unknown';
+      const security = release.security || 'secure';
+      const description = release.description ? `<p class="release-desc">${escapeHtml(release.description)}</p>` : '';
+
+      let secClass = '';
+      if (security.toLowerCase().includes('crit') || security.toLowerCase().includes('vuln') || security.toLowerCase().includes('high')) {
+        secClass = 'critical';
+      } else if (security.toLowerCase() === 'secure' || security.toLowerCase() === 'safe') {
+        secClass = 'secure';
+      }
+
+      const { date: fDate, time: fTime } = formatDate(rawDate);
+
+      return `
+        <div class="release-card">
+          <div class="release-header">
+            <div class="release-title-group">
+              <a href="${escapeHtml(releaseHref)}" class="release-name">${escapeHtml(release.name)}</a>
+              <div class="release-badges">
+                <span class="badge badge-version">${escapeHtml(label)}</span>
+                <span class="badge badge-security ${secClass}">${escapeHtml(security)}</span>
+              </div>
+            </div>
+            <div class="release-date">
+              <span class="date-label">Generated</span>
+              <span class="date-main">${escapeHtml(fDate)}</span>
+              ${fTime ? `<span class="date-time">${escapeHtml(fTime)}</span>` : ''}
+            </div>
+          </div>
+          ${description}
+          ${artifactMarkup(release)}
+          <a class="view-release-btn" href="${escapeHtml(releaseHref)}">
+            View release details
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+      `;
+    }
+
+    function sortReleases(items) {
+      return [...items].sort((l, r) => {
+        const lv = String(l.generatedLocalCairo ?? l.generated ?? '');
+        const rv = String(r.generatedLocalCairo ?? r.generated ?? '');
+        return rv.localeCompare(lv) || String(r.name ?? '').localeCompare(String(l.name ?? ''));
+      });
+    }
+
+    function renderSummary(items) {
+      const latest = items[0] || {};
+      document.getElementById('total-releases').textContent = String(items.length);
+      document.getElementById('latest-version').textContent = latest.version ? `v${latest.version}` : 'Unknown';
+      document.getElementById('latest-build').textContent = latest.buildNumber ?? 'Unknown';
+      const { date, time } = formatDate(latest.generatedLocalCairo ?? latest.generated ?? 'Unknown');
+      document.getElementById('latest-generated').textContent = time ? `${date} · ${time}` : date;
+    }
+
+    function renderReleases(items) {
+      if (items.length === 0) {
+        releasesContainer.innerHTML = `
+          <div class="empty">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            No releases match your search query.
+          </div>
+        `;
+        return;
+      }
+      releasesContainer.innerHTML = items.map(releaseCard).join('');
+    }
+
+    async function loadReleases() {
+      try {
+        const response = await fetch(releasesUrl, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Failed to load ${releasesUrl} (${response.status})`);
+
+        const payload = await response.json();
+        let releases = [];
+        if (Array.isArray(payload)) {
+          releases = payload;
+        } else if (payload && typeof payload === 'object' && payload.name) {
+          releases = [payload];
+        }
+        allReleases = sortReleases(releases);
+        renderSummary(allReleases);
+        renderReleases(allReleases);
+      } catch (error) {
+        releasesContainer.innerHTML = `
+          <div class="error">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            ${escapeHtml(error.message || 'Unable to load release catalog.')}
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      if (!query) { renderReleases(allReleases); return; }
+      const filtered = allReleases.filter(r => {
+        return [r.name, r.version, r.buildNumber, r.description]
+          .some(v => String(v ?? '').toLowerCase().includes(query));
+      });
+      renderReleases(filtered);
+    });
+
+    loadReleases();
+  </script>
+</body>
+</html>
